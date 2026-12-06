@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <float.h>
+#include <math.h>
 
 /**
 * @brief функция GetNewX находит новый x
@@ -20,7 +22,7 @@ double GetNewY(double const x, double const y);
 * @return возвращает 0, если программа выполнена корректно
 */
 
-main()
+int main()
 {
     double x = 0;
     double y = 0;
@@ -34,7 +36,7 @@ main()
 
 double GetNewX(double const x, double const y)
 {
-    if (x != y)
+    if (fabs(x - y) > DBL_EPSILON)
     {
         if (x > y)
             {
@@ -55,7 +57,7 @@ double GetNewX(double const x, double const y)
 
 double GetNewY(double const x, double const y)
 {
-    if (x != y)
+    if (fabs(x - y) > DBL_EPSILON)
     {
         if (x > y)
             {
