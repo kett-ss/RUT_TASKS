@@ -102,7 +102,7 @@ int getInt(const char* message)
 
 void checkPositive(const int n)
 {
-    if (n <= 0)
+    if (!(n > DBL_EPSILON))
     {
         printf("Error, n have to be positive\n");
         exit(1);
@@ -111,7 +111,7 @@ void checkPositive(const int n)
 
 void checkEpsilon(const double e)
 {
-    if (e <= 0)
+    if (!(e > DBL_EPSILON))
     {
         printf("Error, e have to be positive\n");
         exit(1);
