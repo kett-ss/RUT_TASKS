@@ -1,8 +1,15 @@
 // #include <stdio.h>
-#define _USE_MATH_DEFINES
+// #define _USE_MATH_DEFINES
 #include <stdlib.h>
 #include <float.h>
 #include <math.h>
+
+/**
+* @brief функция getValue проверяет ввод на ошибки.
+* @param message - значение параметра message
+* @return true/false
+*/
+double getValue(const char* message);
 
 /**
 * @brief функция GetAnswer находит решение систеы уравнений
@@ -18,14 +25,27 @@ double GetAnswer(double const x, double const A);
 
 int main()
 {
-    double x = 0;
-    double y = 0;
+    double x = getValue("enter x");
     double const A = 1.65;
     
     printf("enter x\n");
-    scanf("%lf", &x);
     printf("%lf", GetAnswer(x, A));
     return 0;
+}
+
+double getValue(const char* message)
+{
+    if (message != NULL)
+    {
+        printf("%s\n",message);
+    }
+    double value = 0;
+    if (scanf("%lf", &value)!= 1)
+    {
+        printf("Input error");
+        exit(1);
+    }
+    return value;
 }
 
 double GetAnswer(double x, double const A)
