@@ -59,12 +59,7 @@ enum operations {
 int main() {   
     double x = getValue("enter x");
     double y = getValue("enter y");
-    int choice = 0;
-    
-    printf("enter x, y\n");
-    scanf("%lf %lf", &x, &y);
-    printf("choose operation\n");
-    scanf("%d", &choice);
+    int choice = getValue("enter choice");
     
 	switch (choice)
     {
