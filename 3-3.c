@@ -4,6 +4,13 @@
 #include <math.h>
 
 /**
+* @brief Функция getValue считывает вещественное число.
+* @param message - сообщение для пользователя.
+* @return введённое вещественное число.
+*/
+double getValue(const char* message);
+
+/**
 * @brief Функция sumSeries вычисляет сумму функционального ряда
 * с заданной точностью.
 * @param x - значение аргумента
@@ -24,30 +31,48 @@ double getNextTerm(const double term, const int n, const double x);
 
 /**
 * @brief точка входа в программу
-* @param A - начало интервала
-* @param B - конец интервала
-* @param H - шаг
+* @param a - начало интервала
+* @param b - конец интервала
+* @param h - шаг
 * @param e - точность
 * @return возвращает 0, если программа выполнена корректно
 */
 
 int main()
 {
-    const double A = 0.1;
-    const double B = 1.0;
-    const double H = 0.1;
-    const double e = 1e-4;
+    double a = getValue("enter a");
+    double b = getValue("enter b");
+    double h = getValue("enter h");
+    double e = getValue("enter e");
     printf("    x      cos(x)      Sum\n");
 
-    for (double x = A; x <= B + DBL_EPSILON; x += H)
+    for (double x = a; x <= b + DBL_EPSILON; x += h)
     {
         double y = cos(x);
-        double sum = sumSeries(x, e);
+        double summ = sumSeries(x, e);
 
-        printf("%lf  %lf  %lf\n", x, y, sum);
+        printf("%lf  %lf  %lf\n", x, y, summ);
     }
 
     return 0;
+}
+
+double getValue(const char* message)
+{
+    if (message != NULL)
+    {
+        printf("%s\n", message);
+    }
+
+    double value = 0;
+
+    if (scanf("%lf", &value) != 1)
+    {
+        printf("Input error");
+        exit(1);
+    }
+
+    return value;
 }
 
 double sumSeries(const double x, const double e)
