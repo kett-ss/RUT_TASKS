@@ -28,7 +28,6 @@ int main()
     double x = getValue("enter x");
     double const A = 1.65;
     
-    printf("enter x\n");
     printf("%lf", GetAnswer(x, A));
     return 0;
 }
