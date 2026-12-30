@@ -46,7 +46,7 @@ double getCoef(const int i);
 
 int main()
 {
-    int n = getInt("Enter n: ");
+    int n = getValue("Enter n: ");
     checkPositive(n);
 
     double e = getValue("Enter e: ");
