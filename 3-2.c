@@ -1,14 +1,8 @@
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <float.h>
 #include <math.h>
-
-/**
-* @brief Функция getInt считывает целое число.
-* @param message - сообщение для пользователя.
-* @return введённое целое число.
-*/
-int getInt(const char* message);
 
 /**
 * @brief Функция getValue считывает вещественное число.
@@ -74,24 +68,6 @@ double getValue(const char* message)
     double value = 0;
 
     if (scanf("%lf", &value) != 1)
-    {
-        printf("Input error");
-        exit(1);
-    }
-
-    return value;
-}
-
-int getInt(const char* message)
-{
-    if (message != NULL)
-    {
-        printf("%s\n", message);
-    }
-
-    int value = 0;
-
-    if (scanf("%d", &value) != 1)
     {
         printf("Input error");
         exit(1);
