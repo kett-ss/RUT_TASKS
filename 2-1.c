@@ -4,6 +4,13 @@
 #include <float.h>
 
 /**
+* @brief функция getValue проверяет ввод на ошибки.
+* @param message - значение параметра message
+* @return true/false
+*/
+double getValue(const char* message);
+
+/**
 * @brief функция summ находит сумму.
 * @param x - значение параметра x
 * @param y - значение параметра y
@@ -50,8 +57,8 @@ enum operations {
 };
 
 int main() {   
-    double x = 0;
-    double y = 0;
+    double x = getValue("enter x");
+    double y = getValue("enter y");
     int choice = 0;
     
     printf("enter x, y\n");
@@ -82,6 +89,21 @@ int main() {
             exit(1);
     }
 	return 0;
+}
+
+double getValue(const char* message)
+{
+    if (message != NULL)
+    {
+        printf("%s\n",message);
+    }
+    double value = 0;
+    if (scanf("%lf", &value)!= 1)
+    {
+        printf("Input error");
+        exit(1);
+    }
+    return value;
 }
 
 double summ(const double x, const double y)
